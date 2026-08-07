@@ -1,5 +1,5 @@
 let botao = document.querySelector(".botao-gerar")
-let chave = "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"
+
 let endereco = "https://api.groq.com/openai/v1/chat/completions"
 
 
@@ -13,7 +13,7 @@ async function gerarCodigo() {
         method: "POST",
         headers: {
             "Content-Type": "application/json",
-            "Authorization": `Bearer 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 `
+
         },
         body: JSON.stringify({
             model: "llama-3.3-70b-versatile",
@@ -33,12 +33,12 @@ async function gerarCodigo() {
 
     let dados = await resposta.json()
     let resultado = dados.choices[0].message.content
-    
-    
+
+
     blocoCodigo.textContent = resultado
     resultadoCodigo.srcdoc = resultado
-    
-    
+
+
 
 }
 
@@ -46,13 +46,4 @@ async function gerarCodigo() {
 
 
 botao.addEventListener("click", gerarCodigo)
-
-
-
-
-
-
-
-
-
 
